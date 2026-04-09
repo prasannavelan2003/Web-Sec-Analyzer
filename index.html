@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Light weight tool as Web Sec Analyzer for Website Security Check">
+  <meta name="keywords" content="Web Sec Analyzer, Url Phishing detector, website security, vulnerability checker">
+  <meta name="author" content="Web Sec Analyzer">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <title>Web Sec Analyzer - Url phishing detection & Security Check</title>
+  
+   <style>
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(ellipse at center, #0f2027, #203a43);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    header h1 {
+      position: absolute;
+      top: 18%;
+      font-size: 4.5rem;
+      text-align: center;
+      color: #ffffff;
+      z-index: 2;
+      letter-spacing: 3px;
+      font-weight: bold;
+      text-shadow: 4px 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    header .heroCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    section {
+      padding: 80px 30px;
+      text-align: center;
+      background: linear-gradient(135deg, #2c5364, #34495e);
+    }
+
+    section h2 {
+      font-size: 2.8rem;
+      color: #4fc3f7;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      color: #e0f7fa;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vulnerability-checker {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .vulnerability-checker input[type="text"] {
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      width: 300px;
+      max-width: 90%;
+    }
+
+    .vulnerability-checker input:focus {
+      outline: 2px solid #29b6f6;
+    }
+
+    .vulnerability-checker button {
+      background-color: #29b6f6;
+      border: none;
+      padding: 14px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .vulnerability-checker button:hover {
+      background-color: #0288d1;
+    }
+
+    .results {
+      background: #ffffff;
+      color: #222;
+      padding: 25px;
+      margin-top: 30px;
+      border-radius: 12px;
+      max-height: 600px;
+      overflow-y: auto;
+      box-shadow: 0 0 12px rgba(41, 182, 246, 0.4);
+      border-left: 6px solid #4fc3f7;
+      white-space: normal;
+    }
+
+    .results h3 {
+      color: #111;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .results h4 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #111;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    .results ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .results li {
+      margin-bottom: 6px;
+    }
+
+    .features {
+      background: linear-gradient(135deg, #1b2b36, #2c5364);
+      padding: 80px 30px;
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 3rem;
+      color: #81d4fa;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .features p {
+      color: #b2ebf2;
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-card {
+      background: #0277bd;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 15px;
+      width: 260px;
+      display: inline-block;
+      transition: transform 0.3s ease, background 0.3s ease;
+      box-shadow: 0 0 15px rgba(41, 182, 246, 0.3);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      background: #01579b;
+    }
+
+    .feature-card h3 {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      font-size: 1.1rem;
+      color: #e1f5fe;
+    }
+
+    footer {
+      background-color: #0d1b2a;
+      padding: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #4fc3f7;
+    }
+
+    .results::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .results::-webkit-scrollbar-thumb {
+      background: #29b6f6;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 3rem;
+      }
+
+      .feature-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <canvas id="mapCanvas" class="heroCanvas"></canvas>
+    <h1 data-aos="zoom-in">Welcome to WEB SEC ANALYZER</h1>
+  </header>
+
+  <section class="features" id="features" data-aos="fade-up">
+    <h2>Why Choose Us?</h2>
+    <p>Protect your digital presence with real-time insights, vulnerability scanning, and interactive data visualization—trusted by cybersecurity professionals worldwide.</p>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+      <h3>Global Reach</h3>
+      <p>Visualize real-time global traffic with our interactive 3D map of connections.</p>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+      <h3>Smart Analysis</h3>
+      <p>Get intelligent insights using AI-powered phishing detection and OWASP compliance scanning.</p>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+      <h3>Secure Infrastructure</h3>
+      <p>Built with industry-grade protocols and SSL/TLS evaluations for unmatched security.</p>
+    </div>
+  </section>
+
+  <section id="scanner" data-aos="fade-up">
+    <h2>Website Vulnerability Checker</h2>
+    <p>Scan your website to detect security issues like phishing, outdated headers, SSL misconfigurations, and more:</p>
+    <div class="vulnerability-checker">
+      <input type="text" id="urlInput" placeholder="Enter URL to check..." />
+      <button onclick="checkVulnerability()">Check URL</button>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Your Company Name. All Rights Reserved. |
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Service</a>
+    </p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script> AOS.init({
+      duration: 1000,
+      once: true
+    });</script>
+    
+
+  <script>
+    // World Map Arcs (Canvas part)
+    const canvas = document.getElementById("mapCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const MAP_WIDTH = 1742;  // original map width
+    const MAP_HEIGHT = 980;  // original map height
+    const WINDOW_WIDTH = 1250;  // fixed window width (1200px)
+    const WINDOW_HEIGHT = 700;  // fixed window height (600px)
+
+    canvas.width = WINDOW_WIDTH;
+    canvas.height = WINDOW_HEIGHT;
+
+    const mapImage = new Image();
+    mapImage.src = "https://static.vecteezy.com/system/resources/previews/025/751/360/non_2x/futuristic-glowing-world-map-network-connection-3d-blue-earth-map-background-with-plexus-lines-digital-network-for-business-concept-big-data-stream-technology-world-data-analytics-background-vector.jpg";
+
+    const nodes = {
+      "New York":    { x: 500, y: 500 },
+      "London":      { x: 820, y: 450 },
+      "Moscow":      { x: 1120, y: 370 },
+      "Delhi":       { x: 1130, y: 620 },
+      "Beijing":     { x: 1300, y: 450 },
+      "Tokyo":       { x: 1370, y: 430 },
+      "Sydney":      { x: 1300, y: 800 },
+      "France":      { x: 1000, y: 400 },
+      "Cape Town":   { x: 400, y: 500 },
+      "Germany":     { x: 870, y: 460 },
+      "Tibet":       { x: 1200, y: 400 },
+      "GL":          { x: 700, y: 200 }
+    };
+
+    const arcs = [];
+
+    function resizeCoordinates(node) {
+      return {
+        x: (node.x / MAP_WIDTH) * WINDOW_WIDTH,
+        y: (node.y / MAP_HEIGHT) * WINDOW_HEIGHT
+      };
+    }
+
+    function bezier(p0, p1, p2, t) {
+      const x = (1 - t) ** 2 * p0.x + 2 * (1 - t) * t * p1.x + t ** 2 * p2.x;
+      const y = (1 - t) ** 2 * p0.y + 2 * (1 - t) * t * p1.y + t ** 2 * p2.y;
+      return { x, y };
+    }
+
+    function drawArc(arc, scale, offsetX, offsetY) {
+      const src = {
+        x: arc.src.x * scale + offsetX,
+        y: arc.src.y * scale + offsetY,
+      };
+      const dst = {
+        x: arc.dst.x * scale + offsetX,
+        y: arc.dst.y * scale + offsetY,
+      };
+      const ctrl = {
+        x: arc.ctrl.x * scale + offsetX,
+        y: arc.ctrl.y * scale + offsetY,
+      };
+
+      ctx.beginPath();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(0,255,255,0.5)";
+      ctx.moveTo(src.x, src.y);
+      for (let t = 0; t <= arc.progress; t += 0.01) {
+        const pt = bezier(src, ctrl, dst, t);
+        ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      const head = bezier(src, ctrl, dst, arc.progress);
+      const trail = bezier(src, ctrl, dst, Math.max(0, arc.progress - 0.05));
+
+      const grad = ctx.createLinearGradient(head.x, head.y, trail.x, trail.y);
+      grad.addColorStop(0, "rgba(0,255,255,0.9)");
+      grad.addColorStop(1, "rgba(0,255,255,0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(trail.x, trail.y);
+      ctx.lineTo(head.x, head.y);
+      ctx.stroke();
+
+      const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 30);
+      glow.addColorStop(0, "rgba(0,255,255,0.8)");
+      glow.addColorStop(0.5, "rgba(0,255,255,0.2)");
+      glow.addColorStop(1, "rgba(0,255,255,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "white";
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(0,255,255,${0.5 - Math.abs(Math.sin(Date.now() * 0.005)) * 0.5})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 12 + Math.sin(Date.now() * 0.005) * 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function addRandomArc() {
+      const keys = Object.keys(nodes);
+      const fromKey = keys[Math.floor(Math.random() * keys.length)];
+      let toKey;
+      do {
+        toKey = keys[Math.floor(Math.random() * keys.length)];
+      } while (toKey === fromKey);
+
+      const from = nodes[fromKey];
+      const to = nodes[toKey];
+
+      const ctrl = {
+        x: (from.x + to.x) / 2 + (Math.random() * 100 - 50),
+        y: (from.y + to.y) / 2 - (Math.random() * 100 + 50)
+      };
+
+      arcs.push({
+        src: from,
+        dst: to,
+        ctrl: ctrl,
+        progress: 0
+      });
+    }
+
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const scale = Math.min(canvas.width / MAP_WIDTH, canvas.height / MAP_HEIGHT);
+      const offsetX = (canvas.width - MAP_WIDTH * scale) / 2;
+      const offsetY = (canvas.height - MAP_HEIGHT * scale) / 2;
+
+      ctx.drawImage(mapImage, offsetX, offsetY, MAP_WIDTH * scale, MAP_HEIGHT * scale);
+
+      arcs.forEach((arc, i) => {
+        arc.progress += 0.004;
+        if (arc.progress < 1) {
+        drawArc(arc, scale, offsetX, offsetY);
+        } else {
+          arcs.splice(i, 1);
+        }
+      });
+
+      while (arcs.length < 5) addRandomArc();
+      requestAnimationFrame(animate);
+    }
+
+    mapImage.onload = () => {
+      animate();
+    };
+
+    // Vulnerability Checker
+    async function checkVulnerability() {
+        const urlInput = document.getElementById("urlInput");
+        const results = document.getElementById("results");
+        const url = urlInput.value.trim();
+
+        if (!url) {
+            results.textContent = "Please enter a valid URL!";
+            results.style.display = "block";
+            return;
+        }
+
+        results.textContent = "Checking vulnerabilities...";
+        results.style.display = "block";
+
+        try {
+            const response = await fetch("http://localhost:5000/analyze", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ url })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // Create formatted HTML for the results
+            let html = `<h3>Scan Result for: ${url}</h3>`;
+
+            html += `<p><strong>Phishing Result:</strong> <span style="color:${data.phishing_result === "Phishing" ? 'red' : 'green'}">${data.phishing_result}</span></p>`;
+
+            html += `<h4>Basic Info</h4><ul>`;
+            for (const [key, value] of Object.entries(data.basic_info)) {
+                html += `<li><strong>${key}:</strong> ${value}</li>`;
+            }
+            html += `</ul>`;
+
+            html += `<h4>Security Headers Missing</h4><ul>`;
+            if (data.headers_and_config && data.headers_and_config.length > 0) {
+                data.headers_and_config.forEach(header => {
+                    html += `<li>${header}</li>`;
+                });
+            } else {
+                html += `<li>None missing</li>`;
+            }
+            html += `</ul>`;
+
+            html += `<h4>Open Ports</h4><p>${data.open_ports.join(", ") || "None detected"}</p>`;
+
+            html += `<h4>OWASP Top 10 Issues</h4><ul>`;
+            if (data.owasp_top10 && data.owasp_top10.length > 0) {
+                data.owasp_top10.forEach(issue => {
+                    html += `<li>${issue}</li>`;
+                });
+            } else {
+                html += `<li>No issues detected</li>`;
+            }
+            html += `</ul>`;
+
+            html += `<h4>SSL Info</h4><ul>`;
+            for (const [key, value] of Object.entries(data.ssl_info || {})) {
+                html += `<li><strong>${key}:</strong> ${value}</li>`;
+            }
+            html += `</ul>`;
+
+            html += `<h4>Subdomains</h4><p>${Array.isArray(data.subdomains) ? data.subdomains.join("<br>") : "No subdomains found"}</p>`;
+
+            html += `<h4>Suggested Attacks</h4><ul>`;
+            if (data.suggested_attacks && data.suggested_attacks.length > 0) {
+                data.suggested_attacks.forEach(attack => {
+                    html += `<li>${attack}</li>`;
+                });
+            } else {
+                html += `<li>No suggested attacks</li>`;
+            }
+            html += `</ul>`;
+
+            html += `<h4>Technologies</h4><ul>`;
+            for (const [key, value] of Object.entries(data.technologies || {})) {
+                html += `<li><strong>${key}:</strong> ${value}</li>`;
+            }
+            html += `</ul>`;
+
+            html += `<h4>WHOIS Info</h4><ul>`;
+            for (const [key, value] of Object.entries(data.whois || {})) {
+                if (Array.isArray(value)) {
+                    html += `<li><strong>${key}:</strong><br>${value.join("<br>")}</li>`;
+                } else {
+                    html += `<li><strong>${key}:</strong> ${value}</li>`;
+                }
+            }
+            html += `</ul>`;
+
+            results.innerHTML = html;
+
+        } catch (error) {
+            results.textContent = `Error: ${error.message}`;
+        }
+    }
+
+
+  </script>
+</body>
+</html>
